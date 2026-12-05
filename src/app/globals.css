@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body { background: #F6EEE6; color: #1A0F0F; overflow-x: clip; }
+
+/* Marquee: track holds two identical groups; shifting -50% loops seamlessly */
+@keyframes marquee-x { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
+.marquee-track { display: flex; width: max-content; will-change: transform; animation: marquee-x var(--marquee-speed, 30s) linear infinite; animation-direction: var(--marquee-dir, normal); }
+.marquee-pause:hover .marquee-track { animation-play-state: paused; }
+.text-outline { -webkit-text-stroke: 2px currentColor; color: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
+
+/* Notch tabs: a white tab sitting in the corner of the padded hero frame,
+   with concave fillets where it meets the image (as in the reference). */
+.notch { --r: 22px; position: relative; background: #fff; }
+.notch::before, .notch::after { content: ""; position: absolute; width: var(--r); height: var(--r); pointer-events: none; }
+.notch-tl::before { left: 100%; top: 0; background: radial-gradient(circle at 100% 100%, transparent calc(var(--r) - .5px), #fff var(--r)); }
+.notch-tl::after  { left: 0; top: 100%; background: radial-gradient(circle at 100% 100%, transparent calc(var(--r) - .5px), #fff var(--r)); }
+.notch-br::before { right: 0; bottom: 100%; background: radial-gradient(circle at 0 0, transparent calc(var(--r) - .5px), #fff var(--r)); }
+.notch-br::after  { right: 100%; bottom: 0; background: radial-gradient(circle at 0 0, transparent calc(var(--r) - .5px), #fff var(--r)); }
+.notch.is-pill::before, .notch.is-pill::after { display: none; }
+
+
+
+
+.fluid-glass {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.fluid-glass__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fluid-glass__handle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.fluid-glass[data-interaction='drag'] .fluid-glass__handle {
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+}
+
+.fluid-glass[data-grabbing] .fluid-glass__handle {
+  cursor: grabbing;
+}
+
+.fluid-glass[data-interaction='static'][data-clickable] .fluid-glass__handle {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.fluid-glass__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: pre-line;
+}
+
+.fluid-glass__content {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.fluid-glass__content > * {
+  pointer-events: auto;
+}
+
+.lanyard {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.lanyard-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
