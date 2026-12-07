@@ -17,7 +17,7 @@ export const IMAGES = {
 
 export const HERO_SLIDES = [
   {
-    image: "https://images.unsplash.com/photo-1513530534585-c7b1394c6d51?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    image: "/images/hero-1.jpg",
     lines: ["Interfaces That.", "Convert & Scale."],
     text: "Kashish Pahuja — crafting high-impact website UI/UX, responsive front-end experiences, and production web applications built for clarity and speed.",
     stats: [
@@ -26,7 +26,7 @@ export const HERO_SLIDES = [
     ],
   },
   {
-    image: "https://images.unsplash.com/photo-1513530534585-c7b1394c6d51?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    image: "/images/hero-2.webp",
     lines: ["Design Craft.", "Clean Code."],
     text: "Bridging visual storytelling and front-end engineering — from landing pages and product interfaces to interactive web experiences.",
     stats: [

@@ -120,7 +120,8 @@ void main() {
 }
 `;
 
-const cardFragment = `#version 300 es
+const cardFragment = `
+#version 300 es
 precision highp float;
 uniform sampler2D tMap;
 uniform vec2 uSize;
@@ -141,22 +142,50 @@ float roundedBox(vec2 p, vec2 b, float r) {
 }
 
 void main() {
-  float sd = roundedBox(vLocal, uSize * 0.5, min(uRadius, min(uSize.x, uSize.y) * 0.5));
+  float sd = roundedBox(
+    vLocal,
+    uSize * 0.5,
+    min(uRadius, min(uSize.x, uSize.y) * 0.5)
+  );
+
   float mask = clamp(0.5 - sd * uDpr, 0.0, 1.0);
+
   vec2 local = vLocal / uSize + 0.5;
+
   float cardAspect = uSize.x / uSize.y;
   float imageAspect = uImage.x / max(uImage.y, 1.0);
-  vec2 scale = imageAspect > cardAspect ? vec2(cardAspect / imageAspect, 1.0) : vec2(1.0, imageAspect / cardAspect);
-  scale /= 1.08;
+
+  // CONTAIN: show the complete image without cropping
+  vec2 scale = imageAspect > cardAspect
+    ? vec2(1.0, cardAspect / imageAspect)
+    : vec2(imageAspect / cardAspect, 1.0);
+
   vec2 uv = vec2(local.x, 1.0 - local.y);
-  uv = (uv - 0.5) * scale + 0.5;
-  uv.x += uShift * (1.0 - scale.x) * 0.5;
-  vec3 image = texture(tMap, uv).rgb;
+
+  uv = (uv - 0.5) / scale + 0.5;
+
+  vec3 image = vec3(0.0);
+
+  // Avoid sampling outside the image
+  float inside =
+    step(0.0, uv.x) *
+    step(0.0, uv.y) *
+    step(uv.x, 1.0) *
+    step(uv.y, 1.0);
+
+  if (inside > 0.0) {
+    image = texture(tMap, uv).rgb;
+  }
+
   vec3 color = mix(uPlaceholder, image, uReady);
+
+  // Keep empty space around the contained image neutral
+  color = mix(color, vec3(0.08, 0.08, 0.08), uReady * (1.0 - inside));
+
   float alpha = mask * uAlpha;
+
   fragColor = vec4(color * alpha, alpha);
-}
-`;
+}`;
 
 const lensVertex = `#version 300 es
 in vec2 position;

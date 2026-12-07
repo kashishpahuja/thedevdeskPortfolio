@@ -6,7 +6,7 @@ export default function LanyardSection() {
   return (
     <section className="h-screen w-full overflow-hidden bg-black">
       <Lanyard
-        frontImage="/card-front.png"
+        frontImage="/images/kashish.webp"
         backImage="/card-back.png"
         strapImage="/band.png"
       />
